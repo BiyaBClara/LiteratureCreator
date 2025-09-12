@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Time-Traveling Text AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background: #f4f4f9;
+    }
+    textarea, select, button {
+      display: block;
+      margin: 1rem 0;
+      padding: 0.5rem;
+      font-size: 1rem;
+    }
+    #result {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Time-Traveling Text AI</h1>
+  <p>Enter text and pick a style:</p>
+
+  <textarea id="userText" rows="6" cols="60" placeholder="Type your text here..."></textarea>
+  <select id="styleSelect">
+    <option>Shakespeare</option>
+    <option>Victorian</option>
+    <option>Cyberpunk 2080</option>
+    <option>Neutral</option>
+  </select>
+  <button onclick="rewriteText()">Rewrite</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function rewriteText() {
+      const text = document.getElementById("userText").value;
+      const style = document.getElementById("styleSelect").value;
+
+      const response = await fetch("/rewrite", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, style })
+      });
+
+      const data = await response.json();
+      document.getElementById("result").innerText = data.result || data.error;
+    }
+  </script>
+</body>
+</html>
