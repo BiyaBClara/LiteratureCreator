@@ -5,12 +5,11 @@ Transform your words into Shakespearean, Victorian, Cyberpunk, Medieval, or Futu
 
 ## 🚀 Setup
 
-1. Extract the ZIP.
-2. Install dependencies:
+ Install dependencies:
    ```bash
    pip install flask openai
-   ```
-3. Open `config.py` and paste your OpenAI API key:
+   
+   Open `config.py` and paste your OpenAI API key:
    ```python
    OPENAI_API_KEY = "your-api-key-here"
    ```
